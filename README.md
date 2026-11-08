@@ -24,6 +24,7 @@ Run from an admin shell. The task runs elevated too, because NVML refuses fan an
 - Core at 87°C or memory at 104°C forces 100%.
 - On a normal exit or an NVML error the fans go back to the card's own control, and `run` retries after 5 s.
 - Stopping the scheduled task kills the process without that cleanup, so the fans hold their last speed. Run `fan.py auto` after `Stop-ScheduledTask "GPU fan curve"`.
+- The 3080 Ti tested here (a Zotac card) keeps its zero-RPM idle mode under manual control: the fans stayed stopped at 33 to 43% until the core reached 67°C, then started and followed the curve. Under a render at 250 W they peaked at 70% with the core at 80°C and the hot spot at 94°C.
 - The task runs python directly. Wrapping it in `cmd /c` leaves python running after a stop.
 
 Sensor indices (0 core, 1 hot spot, 9 memory) were checked on an RTX 3080 Ti, where index 0 matched NVML's core reading. Other cards may differ.
