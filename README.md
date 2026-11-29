@@ -19,7 +19,7 @@ gpufan also reads the hot spot and memory junction through `NvAPI_GPU_ThermalGet
 - **Live reload.** Save `curve.json` and the running task picks it up within a second.
 - **Fails safe.** On a normal exit or an NVML error the fans go back to the card's own control, and the task retries after 5 seconds.
 - **Headless.** Runs as an elevated scheduled task at startup, so it needs no login and no tray app.
-- **One file.** About 180 lines of Python, with `nvidia-ml-py` as the only dependency.
+- **One file.** About 170 lines of Python, with `nvidia-ml-py` as the only dependency.
 
 ## Requirements
 
